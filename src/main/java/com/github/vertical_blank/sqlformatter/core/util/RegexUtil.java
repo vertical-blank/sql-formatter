@@ -13,6 +13,8 @@ public class RegexUtil {
           .collect(Collectors.joining("|"));
   public static final Pattern ESCAPE_REGEX_PATTERN = Pattern.compile(ESCAPE_REGEX);
 
+  private static final String LINE_SEPARATOR = System.lineSeparator();
+
   public static String escapeRegExp(String s) {
     return ESCAPE_REGEX_PATTERN.matcher(s).replaceAll("\\\\$0");
   }
@@ -25,7 +27,7 @@ public class RegexUtil {
 
   public static String createLineCommentRegex(JSLikeList<String> lineCommentTypes) {
     return String.format(
-        "^((?:%s).*?)(?:\r\n|\r|\n|$)", lineCommentTypes.map(RegexUtil::escapeRegExp).join("|"));
+        "^((?:%s).*?)(?:" + LINE_SEPARATOR + "|$)", lineCommentTypes.map(RegexUtil::escapeRegExp).join("|"));
   }
 
   public static String createReservedWordRegex(JSLikeList<String> reservedWords) {

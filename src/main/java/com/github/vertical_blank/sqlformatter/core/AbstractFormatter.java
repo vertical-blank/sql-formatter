@@ -15,6 +15,7 @@ public abstract class AbstractFormatter implements DialectConfigurator {
   protected Token previousReservedToken;
   private JSLikeList<Token> tokens;
   private int index;
+  private static final String LINE_SEPARATOR = System.lineSeparator();
 
   /**
    * @param cfg FormatConfig
@@ -112,7 +113,7 @@ public abstract class AbstractFormatter implements DialectConfigurator {
   }
 
   private String indentComment(String comment) {
-    return comment.replaceAll("\n", "\n" + this.indentation.getIndent());
+    return comment.replaceAll(LINE_SEPARATOR, LINE_SEPARATOR + this.indentation.getIndent());
   }
 
   private String formatTopLevelReservedWordNoIndent(Token token, String query) {
@@ -222,7 +223,7 @@ public abstract class AbstractFormatter implements DialectConfigurator {
     this.indentation.resetIndentation();
     return Util.trimSpacesEnd(query)
         + this.show(token)
-        + Util.repeat("\n", Optional.ofNullable(this.cfg.linesBetweenQueries).orElse(1));
+        + Util.repeat(LINE_SEPARATOR, Optional.ofNullable(this.cfg.linesBetweenQueries).orElse(1));
   }
 
   // Converts token to string (uppercasing it if needed)
@@ -242,8 +243,8 @@ public abstract class AbstractFormatter implements DialectConfigurator {
 
   private String addNewline(String query) {
     query = Util.trimSpacesEnd(query);
-    if (!query.endsWith("\n")) {
-      query += "\n";
+    if (!query.endsWith(LINE_SEPARATOR)) {
+      query += LINE_SEPARATOR;
     }
     return query + this.indentation.getIndent();
   }
