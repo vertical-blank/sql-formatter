@@ -39,6 +39,21 @@ object PlSqlFormatterTest :
         supportsOperators(formatter, listOf("||", "**", "!=", ":="))
         supportsJoin(formatter)
 
+        it("keeps qualified wildcards and columns together") {
+          expect(format("select h.*, c.name from Holiday h where h.country_id = c.id"))
+            .toBe(
+              """
+              select
+                h.*,
+                c.name
+              from
+                Holiday h
+              where
+                h.country_id = c.id
+              """.trimIndent()
+            )
+        }
+
         it("formats FETCH FIRST like LIMIT") {
           expect(format("SELECT col1 FROM tbl ORDER BY col2 DESC FETCH FIRST 20 ROWS ONLY;"))
             .toBe(
